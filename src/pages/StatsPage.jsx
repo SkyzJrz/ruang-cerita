@@ -1,6 +1,9 @@
-import React from 'react';
 import { BookOpen, Flame, PenTool, Smile, Coffee, Leaf } from 'lucide-react';
 import { formatIndoDate, MOODS } from '../utils/journalHelpers';
+import {
+  ArtNouveauCornerFiligree,
+  MoodIcon,
+} from '../components/ArtNouveauMotifs';
 
 export default function StatsPage({ journals, streak }) {
   const totalJournals = journals.length;
@@ -17,6 +20,7 @@ export default function StatsPage({ journals, streak }) {
   const displayMoodCounts = [...moodCounts].sort(
     (a, b) => moodDisplayOrder.indexOf(a.id) - moodDisplayOrder.indexOf(b.id)
   );
+
   let chartAngle = 0;
   const moodChart = totalJournals
     ? `conic-gradient(${displayMoodCounts
@@ -26,7 +30,7 @@ export default function StatsPage({ journals, streak }) {
           return `${mood.barColor} ${start}deg ${chartAngle}deg`;
         })
         .join(', ')})`
-    : '#F3E9DC';
+    : '#EFECE0';
 
   const dayNames = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'];
   const weeklyData = Array.from({ length: 7 }).map((_, idx) => {
@@ -46,115 +50,130 @@ export default function StatsPage({ journals, streak }) {
       title: 'Penulis Pagi',
       desc: 'Menulis catatan pertama',
       unlocked: totalJournals >= 1,
+      featured: true,
     },
     {
       title: 'Konsisten 7 Hari',
       desc: 'Menulis 7 hari beruntun',
       unlocked: streak >= 7,
+      featured: false,
     },
     {
       title: 'Penjaga Cerita',
       desc: 'Mengumpulkan 10+ jurnal',
       unlocked: totalJournals >= 10,
+      featured: false,
     },
   ];
 
   return (
-    <div className="space-y-5">
-      <div className="journal-panel relative overflow-hidden rounded-2xl border p-5 sm:px-7 sm:py-6">
-        <Leaf className="pointer-events-none absolute -right-1 -top-3 h-16 w-16 rotate-45 text-[#B89B7D]/30" />
-        <h2 className="relative font-serif text-2xl font-bold text-[#3B2C24] sm:text-[30px]">
+    <div className="space-y-6">
+      <div className="journal-panel--cream an-ornate-frame relative overflow-hidden p-5 sm:px-7 sm:py-6">
+        <ArtNouveauCornerFiligree className="pointer-events-none absolute right-2 top-2 h-11 w-11 opacity-75" flipX />
+        <h1 className="relative font-display text-2xl font-bold text-[#1E2421] sm:text-3xl">
           Jejak Cerita & Suasana Hatimu
-        </h2>
-        <p className="relative mt-1 text-sm text-[#6B5747]">
-          Merayakan setiap langkah kecil dan perasaan yang sudah kamu tulis.
+        </h1>
+        <p className="relative mt-1 max-w-[64ch] text-sm text-[#525A55]">
+          Merangkum kebiasaan menulis dan perasaan yang sudah kamu catat dari
+          hari ke hari.
         </p>
       </div>
 
-      <div className="grid grid-cols-2 gap-3.5 sm:gap-4 lg:grid-cols-4">
-        <div className="journal-panel relative rounded-xl border p-4 sm:p-4">
-          <div className="flex items-center justify-between text-xs font-medium text-[#7D6B5D]">
-            <span>Total Cerita</span>
-            <BookOpen className="h-4 w-4 text-[#B86B4B]" />
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-12">
+        <div className="journal-panel--cream an-ornate-frame p-5 md:col-span-5">
+          <div className="flex items-center justify-between text-xs font-semibold text-[#756547]">
+            <span>Streak Menulis & Mood Dominan</span>
+            <Flame className="h-4 w-4 text-[#800020]" aria-hidden="true" />
           </div>
-          <p className="mt-2 font-serif text-xl font-bold text-[#3B2C24] sm:text-2xl">
+          <div className="mt-3 flex flex-wrap items-baseline justify-between gap-4">
+            <div>
+              <p className="font-mono text-3xl font-bold text-[#1E2421]">
+                {streak} Hari
+              </p>
+              <p className="mt-1 text-xs text-[#525A55]">
+                Rangkaian menulis beruntun saat ini
+              </p>
+            </div>
+            <div className="rounded-xl border border-[#8A7C58]/40 bg-[#FFFFF0] px-3.5 py-2">
+              <span className="block font-mono text-[11px] text-[#756547]">
+                Mood dominan
+              </span>
+              {totalJournals ? (
+                <span className="mt-1 inline-flex items-center gap-1.5 text-sm font-bold text-[#1E2421]">
+                  <MoodIcon moodId={dominantMood.id} className="h-4 w-4 text-[#008080]" />
+                  <span>
+                    {dominantMood.short} ({dominantMood.pct}%)
+                  </span>
+                </span>
+              ) : (
+                <span className="mt-1 inline-flex items-center gap-1.5 text-sm font-medium text-[#525A55]">
+                  <Smile className="h-4 w-4" aria-hidden="true" />
+                  <span>Belum ada data</span>
+                </span>
+              )}
+            </div>
+          </div>
+        </div>
+
+        <div className="journal-panel border p-5 md:col-span-4">
+          <div className="flex items-center justify-between text-xs font-semibold text-[#756547]">
+            <span>Total Cerita</span>
+            <BookOpen className="h-4 w-4 text-[#008080]" aria-hidden="true" />
+          </div>
+          <p className="mt-3 font-mono text-2xl font-bold text-[#1E2421]">
             {totalJournals} Jurnal
           </p>
-          <p className="mt-1 text-[11px] text-[#8A7768] sm:text-xs">
-            {journals[0] ? `Terakhir ditulis ${formatIndoDate(journals[0].entry_date)}` : 'Belum ada catatan'}
+          <p className="mt-1 text-xs text-[#525A55]">
+            {journals[0]
+              ? `Terakhir ditulis ${formatIndoDate(journals[0].entry_date)}`
+              : 'Belum ada catatan tersimpan'}
           </p>
         </div>
 
-        <div className="journal-panel rounded-xl border p-4 sm:p-4">
-          <div className="flex items-center justify-between text-xs font-medium text-[#7D6B5D]">
-            <span>Streak Menulis</span>
-            <Flame className="h-4 w-4 text-[#D97724]" />
-          </div>
-          <p className="mt-2 font-serif text-xl font-bold text-[#3B2C24] sm:text-2xl">
-            {streak} Hari
-          </p>
-          <p className="mt-1 text-[11px] text-[#8A7768] sm:text-xs">
-            Pertahankan terus!
-          </p>
-        </div>
-
-        <div className="journal-panel rounded-xl border p-4 sm:p-4">
-          <div className="flex items-center justify-between text-xs font-medium text-[#7D6B5D]">
+        <div className="journal-panel border p-5 md:col-span-3">
+          <div className="flex items-center justify-between text-xs font-semibold text-[#756547]">
             <span>Total Kata</span>
-            <PenTool className="h-4 w-4 text-[#6D8F6B]" />
+            <PenTool className="h-4 w-4 text-[#4A5200]" aria-hidden="true" />
           </div>
-          <p className="mt-2 font-serif text-xl font-bold text-[#3B2C24] sm:text-2xl">
-            {totalWords.toLocaleString('id-ID')} Kata
+          <p className="mt-3 font-mono text-2xl font-bold text-[#1E2421]">
+            {totalWords.toLocaleString('id-ID')}
           </p>
-          <p className="mt-1 text-[11px] text-[#8A7768] sm:text-xs">
+          <p className="mt-1 font-mono text-xs text-[#525A55]">
             ~{totalJournals ? Math.round(totalWords / totalJournals) : 0} kata/cerita
-          </p>
-        </div>
-
-        <div className="journal-panel rounded-xl border p-4 sm:p-4">
-          <div className="flex items-center justify-between text-xs font-medium text-[#7D6B5D]">
-            <span>Mood Dominan</span>
-            <Smile className="h-4 w-4 text-[#B86B4B]" />
-          </div>
-          <p className="mt-2 font-serif text-lg font-bold text-[#3B2C24] sm:text-xl">
-            {totalJournals ? `${dominantMood.emoji} ${dominantMood.short}` : '-'}
-          </p>
-          <p className="mt-1 text-[11px] text-[#8A7768] sm:text-xs">
-            {totalJournals ? `${dominantMood.pct}% catatan` : 'Belum ada data'}
           </p>
         </div>
       </div>
 
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-        <div className="journal-panel relative rounded-xl border p-5 sm:p-5">
-          <div className="washi-tape absolute -top-2.5 left-8 h-5 w-20 -rotate-2 rounded-sm" />
-          <h3 className="font-serif text-lg font-bold text-[#3B2C24] sm:text-xl">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
+        <div className="journal-panel an-ornate-frame p-5 sm:p-6 lg:col-span-7">
+          <h2 className="font-display text-xl font-bold text-[#1E2421] sm:text-2xl">
             Peta Suasana Hati
-          </h3>
-          <div className="mt-4 grid items-center gap-5 sm:grid-cols-[190px_1fr]">
+          </h2>
+          <div className="mt-5 grid items-center gap-6 sm:grid-cols-[190px_1fr]">
             <div
-              className="mx-auto flex h-44 w-44 items-center justify-center rounded-full p-3"
+              className="mx-auto flex h-44 w-44 items-center justify-center rounded-full border border-[#8A7C58]/35 p-3"
               style={{ background: moodChart }}
               role="img"
               aria-label={`Diagram suasana hati dari ${totalJournals} cerita`}
             >
-              <div className="flex h-full w-full flex-col items-center justify-center rounded-full bg-[#FFFCF7] text-center shadow-inner">
-                <span className="font-serif text-lg font-bold text-[#3B2C24]">
-                  {totalJournals} Jurnal
+              <div className="flex h-full w-full flex-col items-center justify-center rounded-full bg-[#FFFFF0] text-center shadow-inner">
+                <span className="font-mono text-lg font-bold text-[#1E2421]">
+                  {totalJournals}
                 </span>
-                <span className="text-xs text-[#7D6B5D]">Total</span>
+                <span className="text-xs text-[#525A55]">Total Jurnal</span>
               </div>
             </div>
-            <div className="space-y-2.5">
+            <div className="space-y-3">
               {displayMoodCounts.map((m) => (
                 <div key={m.id} className="space-y-1">
-                  <div className="flex items-center justify-between text-xs font-medium">
-                    <span className="text-[#3B2C24]">
-                      {m.emoji} {m.label}
+                  <div className="flex items-center justify-between text-xs font-semibold">
+                    <span className="inline-flex items-center gap-1.5 text-[#1E2421]">
+                      <MoodIcon moodId={m.id} className="h-3.5 w-3.5" />
+                      <span>{m.label}</span>
                     </span>
-                    <span className="font-semibold text-[#3B2C24]">{m.pct}%</span>
+                    <span className="font-mono text-[#1E2421]">{m.pct}%</span>
                   </div>
-                  <div className="h-2 w-full overflow-hidden rounded-full bg-[#F3E9DC]">
+                  <div className="h-2.5 w-full overflow-hidden rounded-full bg-[#EFECE0]">
                     <div
                       className="h-full rounded-full transition-all duration-500"
                       style={{ width: `${m.pct}%`, backgroundColor: m.barColor }}
@@ -164,67 +183,79 @@ export default function StatsPage({ journals, streak }) {
               ))}
             </div>
           </div>
-          <p className="mt-4 rounded-lg bg-[#F5ECE2] px-3 py-2 text-xs text-[#5C493D]">
-            <Leaf className="mr-1 inline h-3.5 w-3.5 text-[#8B785C]" />
-            {totalJournals
-              ? `Kamu paling sering bercerita saat merasa ${dominantMood.short.toLowerCase()} dan damai.`
-              : 'Mulai menulis untuk melihat peta suasana hatimu.'}
+          <p className="mt-5 flex items-center gap-2 rounded-xl border border-[#8A7C58]/35 bg-[#FFFDD0] px-3.5 py-2.5 text-xs text-[#1E2421]">
+            <Leaf className="h-4 w-4 shrink-0 text-[#4A5200]" aria-hidden="true" />
+            <span>
+              {totalJournals
+                ? `Kamu paling sering menulis saat merasa ${dominantMood.short.toLowerCase()}.`
+                : 'Belum ada cerita. Mulai menulis satu catatan untuk melihat peta suasana hatimu.'}
+            </span>
           </p>
         </div>
 
-        <div className="journal-panel relative rounded-xl border p-5 sm:p-5">
-          <div className="washi-tape absolute -top-2.5 right-8 h-5 w-20 rotate-2 rounded-sm" />
-          <h3 className="font-serif text-lg font-bold text-[#3B2C24] sm:text-xl">
+        <div className="journal-panel border p-5 sm:p-6 lg:col-span-5">
+          <h2 className="font-display text-xl font-bold text-[#1E2421] sm:text-2xl">
             Ritme Menulis & Lencana
-          </h3>
+          </h2>
 
-          <p className="mt-3 text-sm text-[#5C493D]">Aktivitas Mingguan</p>
+          <p className="mt-3 text-sm font-medium text-[#525A55]">
+            Aktivitas Mingguan
+          </p>
           <div className="mt-2">
-            <div className="grid h-[94px] grid-cols-7 items-end gap-2 border-b border-[#F0E6D8] pb-2 sm:gap-3">
+            <div className="grid h-[100px] grid-cols-7 items-end gap-2 border-b border-[#8A7C58]/35 pb-2 sm:gap-3">
               {weeklyData.map((d, i) => (
                 <div key={i} className="flex h-full flex-col items-center justify-end gap-1">
-                  <span className="text-[11px] font-semibold text-[#7D6B5D]">
+                  <span className="font-mono text-[11px] font-semibold text-[#525A55]">
                     {d.count}
                   </span>
                   <div
-                    className="w-full max-w-[34px] rounded-t-md bg-[#B86B4B] transition-all duration-500"
+                    className="w-full max-w-[32px] rounded-t-lg bg-[#008080] transition-all duration-500"
                     style={{
-                      height: `${Math.max(4, (d.count / maxWeekly) * 62)}px`,
+                      height: `${Math.max(4, (d.count / maxWeekly) * 64)}px`,
                     }}
                   />
                 </div>
               ))}
             </div>
-            <div className="mt-1 grid grid-cols-7 gap-2 sm:gap-3">
+            <div className="mt-1.5 grid grid-cols-7 gap-2 sm:gap-3">
               {weeklyData.map((d) => (
-                <span key={d.day} className="text-center text-xs font-medium text-[#5C493D]">
+                <span key={d.day} className="text-center font-mono text-xs text-[#525A55]">
                   {d.day}
                 </span>
               ))}
             </div>
           </div>
 
-          <div className="mt-4">
-            <h4 className="text-sm font-medium text-[#3B2C24]">
+          <div className="mt-5">
+            <h3 className="text-sm font-semibold text-[#1E2421]">
               Koleksi Lencana Penyemangat
-            </h4>
-            <div className="mt-2 grid grid-cols-3 gap-2">
+            </h3>
+            <div className="mt-2.5 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
               {badges.map((b) => (
                 <div
                   key={b.title}
-                  className={`flex flex-col items-center gap-2 rounded-lg border p-2 text-center transition ${
+                  className={`flex items-center gap-3 rounded-xl border p-3 transition ${
+                    b.featured ? 'sm:col-span-2' : ''
+                  } ${
                     b.unlocked
-                      ? 'border-[#DFC5A7] bg-[#FAF1E4]'
-                      : 'border-[#EDE4D8] bg-[#FAF7F2] opacity-60'
+                      ? 'border-[#8A7C58]/60 bg-[#FFFDD0]'
+                      : 'border-[#8A7C58]/25 bg-[#FFFFF0] opacity-65'
                   }`}
                 >
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#CDAF8D] bg-[#F5E6D1] text-[#9A674A]">
-                    {b.title === 'Penulis Pagi' ? <Coffee className="h-5 w-5" /> : b.title === 'Konsisten 7 Hari' ? <Flame className="h-5 w-5" /> : <BookOpen className="h-5 w-5" />}
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#8A7C58]/50 bg-[#FFFFF0] text-[#008080]">
+                    {b.title === 'Penulis Pagi' ? (
+                      <Coffee className="h-5 w-5" aria-hidden="true" />
+                    ) : b.title === 'Konsisten 7 Hari' ? (
+                      <Flame className="h-5 w-5 text-[#800020]" aria-hidden="true" />
+                    ) : (
+                      <BookOpen className="h-5 w-5" aria-hidden="true" />
+                    )}
                   </div>
                   <div>
-                    <p className="font-serif text-xs font-bold text-[#3B2C24]">
+                    <p className="font-display text-sm font-bold text-[#1E2421]">
                       {b.title}
                     </p>
+                    <p className="text-xs text-[#525A55]">{b.desc}</p>
                   </div>
                 </div>
               ))}

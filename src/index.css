@@ -2,37 +2,111 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --an-teal: #008080;
+  --an-teal-dark: #006b6b;
+  --an-gold: #cfb53b;
+  --an-gold-ink: #756547;
+  --an-gold-border: #8a7c58;
+  --an-mauve: #e0b0ff;
+  --an-ivory: #fffff0;
+  --an-cream: #fffdd0;
+  --an-olive: #808000;
+  --an-olive-ink: #4a5200;
+  --an-burgundy: #800020;
+  --an-peacock: #005f9e;
+  --an-ink: #1e2421;
+  --an-ink-muted: #525a55;
+  --an-radius-base: 0.75rem;
+  --an-spring: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 @layer base {
   html,
   body {
-    overflow-x: hidden;
-    font-family: 'Nunito', system-ui, sans-serif;
-    background-color: #f6efe6;
-    color: #3b2c24;
+    overflow-x: clip;
+    font-family: 'Quattrocento', Georgia, serif;
+    font-size: 16px;
+    line-height: 1.6;
+    background-color: var(--an-ivory);
+    color: var(--an-ink);
     -webkit-tap-highlight-color: transparent;
   }
 
   h1,
   h2,
   h3,
-  .font-editorial {
-    font-family: 'Nunito', system-ui, sans-serif;
+  h4 {
+    font-family: 'Quattrocento', Georgia, serif;
+    color: var(--an-ink);
   }
+
+  a[href],
+  button,
+  summary,
+  select,
+  label[for],
+  label:has(> input[type='checkbox'], > input[type='radio']),
+  [role='button'],
+  [role='link'],
+  [role='tab'],
+  [role='menuitem'],
+  [role='option'],
+  [role='switch'],
+  input[type='checkbox'],
+  input[type='radio'],
+  input[type='file'],
+  input[type='submit'],
+  input[type='button'],
+  input[type='reset'],
+  input[type='range'],
+  input[type='color'] {
+    cursor: pointer;
+  }
+
+  :disabled,
+  [aria-disabled='true'] {
+    cursor: not-allowed;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--an-teal);
+    outline-offset: 2px;
+  }
+}
+
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 1rem;
+  z-index: 500;
+  border-radius: 0.75rem;
+  background: var(--an-teal);
+  color: var(--an-ivory);
+  padding: 0.75rem 1.25rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: top 160ms ease;
+}
+
+.skip-link:focus {
+  top: 1rem;
 }
 
 .landing-background {
   position: relative;
   isolation: isolate;
-  overflow: hidden;
-  background-color: #f1e4d5;
+  overflow-x: clip;
+  background-color: var(--an-ivory);
   background-image:
-    radial-gradient(ellipse at 80% 22%, rgba(255, 241, 207, 0.92), transparent 36%),
-    radial-gradient(ellipse at 10% 88%, rgba(218, 174, 143, 0.38), transparent 35%),
-    radial-gradient(ellipse at 42% 48%, rgba(255, 255, 255, 0.55), transparent 52%),
-    linear-gradient(128deg, #f0e1d0 0%, #faf4eb 48%, #efddc9 100%);
+    radial-gradient(ellipse at 12% 10%, rgba(255, 253, 208, 0.92), transparent 44%),
+    radial-gradient(ellipse at 88% 18%, rgba(207, 181, 59, 0.12), transparent 36%),
+    radial-gradient(ellipse at 84% 88%, rgba(0, 128, 128, 0.08), transparent 42%),
+    linear-gradient(155deg, #fffff0 0%, #fffee6 52%, #f8f6df 100%);
 }
 
-.landing-background > * {
+.landing-background > main,
+.landing-background > footer {
   position: relative;
   z-index: 1;
 }
@@ -42,759 +116,280 @@
   z-index: 0;
 }
 
+.journal-workspace {
+  background-color: var(--an-ivory);
+  background-image:
+    radial-gradient(ellipse at 86% 12%, rgba(255, 253, 208, 0.85), transparent 40%),
+    radial-gradient(ellipse at 14% 84%, rgba(0, 128, 128, 0.06), transparent 38%),
+    linear-gradient(148deg, #fffff0 0%, #fffee8 54%, #f7f5de 100%);
+}
+
+.journal-panel {
+  border-color: rgba(138, 124, 88, 0.45);
+  background-color: var(--an-ivory);
+  border-radius: var(--an-radius-base);
+  box-shadow: 0 2px 12px rgba(30, 36, 33, 0.06);
+}
+
+.journal-panel--cream {
+  border-color: rgba(138, 124, 88, 0.52);
+  background-color: var(--an-cream);
+  border-radius: var(--an-radius-base);
+  box-shadow: 0 2px 12px rgba(30, 36, 33, 0.06);
+}
+
+.an-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 12px 20px;
+  border-radius: 0.75rem;
+  background-color: var(--an-teal);
+  color: var(--an-ivory);
+  font-weight: 600;
+  box-shadow: 0 2px 10px rgba(30, 36, 33, 0.08);
+  transition:
+    background-color 200ms var(--an-spring),
+    transform 200ms var(--an-spring),
+    box-shadow 200ms var(--an-spring);
+}
+
+.an-btn-primary:hover:not(:disabled) {
+  background-color: var(--an-teal-dark);
+  transform: scale(1.03);
+  box-shadow: 0 8px 20px -4px rgba(0, 128, 128, 0.22);
+}
+
+.an-btn-primary:active:not(:disabled) {
+  transform: translateY(-1px) scale(0.99);
+}
+
+.an-btn-primary:disabled {
+  opacity: 0.6;
+}
+
+.an-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 11px 18px;
+  border-radius: 0.75rem;
+  border: 1.5px solid var(--an-gold-border);
+  background-color: transparent;
+  color: var(--an-teal);
+  font-weight: 600;
+  transition:
+    background-color 200ms var(--an-spring),
+    border-color 200ms var(--an-spring),
+    transform 200ms var(--an-spring);
+}
+
+.an-btn-secondary:hover:not(:disabled) {
+  background-color: rgba(0, 128, 128, 0.07);
+  border-color: var(--an-teal);
+  transform: scale(1.03);
+}
+
+.an-btn-secondary:active:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.an-input {
+  min-height: 44px;
+  width: 100%;
+  border-radius: 0.75rem;
+  border: 1px solid var(--an-gold-border);
+  background-color: #fffef6;
+  color: var(--an-ink);
+  transition:
+    border-color 180ms ease,
+    background-color 180ms ease;
+}
+
+.an-input:focus {
+  border-color: var(--an-teal);
+  background-color: var(--an-ivory);
+  outline: 2px solid var(--an-teal);
+  outline-offset: 2px;
+}
+
+.an-input[aria-invalid='true'] {
+  border-color: var(--an-burgundy);
+}
+
+.an-card-hover {
+  transition:
+    transform 200ms var(--an-spring),
+    box-shadow 200ms var(--an-spring),
+    border-color 200ms ease;
+}
+
+.an-card-hover:hover {
+  transform: scale(1.03);
+  box-shadow: 0 10px 26px -8px rgba(30, 36, 33, 0.14);
+}
+
+.an-ornate-frame {
+  position: relative;
+  border: 1px solid rgba(138, 124, 88, 0.58);
+  box-shadow:
+    inset 0 0 0 4px rgba(255, 253, 208, 0.55),
+    0 2px 12px rgba(30, 36, 33, 0.06);
+}
+
+.lined-paper {
+  background-color: #fffff5;
+  background-image: linear-gradient(to bottom, transparent 31px, #e6dfb8 32px);
+  background-size: 100% 32px;
+  line-height: 32px;
+}
+
+@keyframes an-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.an-enter {
+  animation: an-fade-up 480ms ease-out both;
+}
+
+.an-enter-delay-1 {
+  animation-delay: 100ms;
+}
+
+.an-enter-delay-2 {
+  animation-delay: 200ms;
+}
+
+.an-enter-delay-3 {
+  animation-delay: 300ms;
+}
+
+@keyframes an-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.an-skeleton {
+  background: linear-gradient(
+    90deg,
+    #f2efd8 25%,
+    #fffdd0 50%,
+    #f2efd8 75%
+  );
+  background-size: 200% 100%;
+  animation: an-shimmer 1.6s ease-in-out infinite;
+  border-radius: 0.75rem;
+}
+
 .background-ornaments {
-  opacity: 0.78;
+  opacity: 0.85;
 }
 
 .background-ornament {
   position: absolute;
-  filter: drop-shadow(0 1px 0 rgba(255, 252, 247, 0.7));
 }
 
 .background-ornament--pattern {
   inset: 0;
   width: 100%;
   height: 100%;
-  opacity: 0.2;
+  opacity: 0.14;
 }
 
-.background-ornament--flower {
-  left: 31%;
-  top: 57%;
-  width: 150px;
-  height: 178px;
-  transform: rotate(-8deg);
-  opacity: 0.3;
+.background-ornament--vine-left {
+  left: clamp(-2rem, 1vw, 1.5rem);
+  top: clamp(5rem, 14vh, 9rem);
+  width: clamp(11rem, 20vw, 18rem);
+  height: auto;
+  opacity: 0.24;
 }
 
-.background-ornament--pen {
-  top: 10%;
-  right: 17%;
-  width: 92px;
-  height: 236px;
-  transform: rotate(12deg);
-  opacity: 0.26;
-}
-
-.background-ornament--linework-left {
-  left: 19%;
-  top: 31%;
-  width: 380px;
-  height: 280px;
-  opacity: 0.2;
-}
-
-.background-ornament--linework-right {
-  right: 1%;
-  bottom: 13%;
-  width: 340px;
-  height: 265px;
+.background-ornament--iris-right {
+  right: clamp(-2rem, 1vw, 1.5rem);
+  top: clamp(12rem, 26vh, 20rem);
+  width: clamp(11rem, 19vw, 17rem);
+  height: auto;
   opacity: 0.22;
 }
 
-.background-ornament--sprig {
-  left: 0.5%;
-  top: 22%;
-  width: 210px;
-  height: 272px;
-  transform: rotate(-12deg);
-  opacity: 0.38;
+.background-ornament--arch-bottom {
+  left: clamp(2rem, 24vw, 24rem);
+  bottom: clamp(1rem, 4vh, 3rem);
+  width: clamp(14rem, 24vw, 21rem);
+  height: auto;
+  opacity: 0.18;
 }
 
-.background-ornament--coffee {
-  top: 39%;
-  right: 0.5%;
-  width: 198px;
-  height: 218px;
-  transform: rotate(6deg);
-  opacity: 0.34;
+.journal-workspace .background-ornament--vine-left {
+  left: clamp(275px, 21vw, 350px);
+  opacity: 0.16;
 }
 
-.background-ornament--book {
-  right: 2%;
-  bottom: 3%;
-  width: 298px;
-  height: 222px;
-  transform: rotate(-6deg);
-  opacity: 0.3;
-}
-
-.background-ornament--sparkle {
-  left: 13%;
-  bottom: 17%;
-  width: 84px;
-  height: 84px;
-  opacity: 0.42;
-}
-
-.landing-background .background-ornament--sprig {
-  left: 0;
-  top: 23%;
-  width: 184px;
-  height: 238px;
-  opacity: 0.42;
-}
-
-.landing-background .background-ornament--linework-left {
-  left: 7%;
-  top: 15%;
-  width: 360px;
-  height: 270px;
-  opacity: 0.2;
-}
-
-.landing-background .background-ornament--linework-right {
-  right: -1%;
-  bottom: 4%;
-  width: 350px;
-  height: 272px;
-  opacity: 0.22;
-}
-
-.landing-background .background-ornament--coffee {
-  top: 38%;
-  right: 0;
-  width: 190px;
-  height: 210px;
-  opacity: 0.38;
-}
-
-.landing-background .background-ornament--book {
-  right: auto;
-  bottom: 2%;
-  left: 1%;
-  width: 238px;
-  height: 178px;
-  opacity: 0.34;
-}
-
-.landing-background .background-ornament--sparkle {
-  left: 7%;
-  bottom: 11%;
-  width: 86px;
-  height: 86px;
-  opacity: 0.44;
-}
-
-.landing-background .background-ornament--flower {
-  left: 29%;
-  top: auto;
-  bottom: 4%;
-  width: 164px;
-  height: 194px;
-  opacity: 0.34;
-}
-
-.landing-background .background-ornament--pen {
-  top: 45%;
-  right: 3%;
-  width: 102px;
-  height: 260px;
-  opacity: 0.28;
-}
-
-.journal-workspace .background-ornament--sprig {
-  left: max(270px, 19%);
-  top: 10%;
-  width: 174px;
-  height: 226px;
-  opacity: 0.3;
-}
-
-.journal-workspace .background-ornament--linework-left {
-  left: max(268px, 19%);
-  top: 24%;
-  width: 330px;
-  height: 248px;
-  opacity: 0.17;
-}
-
-.journal-workspace .background-ornament--linework-right {
-  right: 0;
-  bottom: 10%;
-  width: 300px;
-  height: 236px;
-  opacity: 0.19;
-}
-
-.journal-workspace .background-ornament--coffee {
-  top: 32%;
-  right: 0;
-  width: 164px;
-  height: 180px;
-  opacity: 0.28;
-}
-
-.journal-workspace .background-ornament--book {
-  right: 1%;
-  bottom: 2%;
-  width: 258px;
-  height: 194px;
-  opacity: 0.27;
-}
-
-.journal-workspace .background-ornament--sparkle {
-  left: max(290px, 24%);
-  bottom: 18%;
-  width: 72px;
-  height: 72px;
-  opacity: 0.35;
-}
-
-.journal-workspace .background-ornament--flower {
-  left: max(275px, 23%);
-  top: 52%;
-  width: 138px;
-  height: 164px;
-  opacity: 0.25;
-}
-
-.journal-workspace .background-ornament--pen {
-  top: 9%;
-  right: 16%;
-  width: 82px;
-  height: 210px;
-  opacity: 0.22;
+@media (max-width: 1023px) {
+  .journal-workspace .background-ornament--vine-left {
+    left: -3rem;
+  }
 }
 
 @media (max-width: 767px) {
-  .background-ornament--linework-left {
-    left: -92px;
-    top: 30%;
-    width: 260px;
-    height: 200px;
-    opacity: 0.1;
+  .background-ornament--vine-left {
+    left: -4rem;
+    top: 6rem;
+    width: 11rem;
+    opacity: 0.14;
   }
 
-  .background-ornament--linework-right {
-    right: -88px;
-    bottom: 16%;
-    width: 250px;
-    height: 198px;
+  .background-ornament--iris-right {
+    right: -4rem;
+    top: 22rem;
+    width: 10rem;
+    opacity: 0.14;
+  }
+
+  .background-ornament--arch-bottom {
+    left: 1rem;
+    width: 12rem;
     opacity: 0.12;
   }
-
-  .journal-workspace .background-ornament--linework-left {
-    left: -92px;
-    top: 30%;
-  }
-
-  .journal-workspace .background-ornament--linework-right {
-    right: -88px;
-    bottom: 16%;
-    width: 250px;
-    height: 198px;
-  }
-
-  .background-ornament--sprig {
-    left: -28px;
-    top: 16%;
-    width: 132px;
-    height: 172px;
-    opacity: 0.24;
-  }
-
-  .background-ornament--coffee {
-    top: 46%;
-    right: -24px;
-    width: 88px;
-    height: 120px;
-    opacity: 0.22;
-  }
-
-  .background-ornament--book {
-    right: -24px;
-    bottom: 3%;
-    width: 172px;
-    height: 130px;
-    opacity: 0.2;
-  }
-
-  .background-ornament--sparkle {
-    left: 7%;
-    bottom: 10%;
-    width: 54px;
-    height: 54px;
-    opacity: 0.28;
-  }
-
-  .background-ornament--flower {
-    left: -28px;
-    top: auto;
-    bottom: 13%;
-    width: 112px;
-    height: 134px;
-    opacity: 0.22;
-  }
-
-  .background-ornament--pen {
-    top: 10%;
-    right: -24px;
-    width: 66px;
-    height: 168px;
-    opacity: 0.2;
-  }
-
-  .journal-workspace .background-ornament--sprig {
-    left: -28px;
-    top: 18%;
-    width: 132px;
-    height: 172px;
-  }
-
-  .journal-workspace .background-ornament--coffee {
-    right: -24px;
-    top: 46%;
-    width: 120px;
-    height: 132px;
-  }
-
-  .journal-workspace .background-ornament--book {
-    right: -24px;
-    bottom: 3%;
-    width: 172px;
-    height: 130px;
-  }
-
-  .journal-workspace .background-ornament--sparkle {
-    left: 8%;
-    bottom: 10%;
-  }
-
-  .journal-workspace .background-ornament--flower {
-    left: -28px;
-    top: auto;
-    bottom: 13%;
-    width: 112px;
-    height: 134px;
-  }
-
-  .journal-workspace .background-ornament--pen {
-    top: 10%;
-    right: -24px;
-    width: 66px;
-    height: 168px;
-  }
-
-  .landing-background .background-ornament--linework-left {
-    left: -92px;
-    top: 18%;
-    width: 260px;
-    height: 200px;
-  }
-
-  .landing-background .background-ornament--linework-right {
-    right: -88px;
-    bottom: 8%;
-    width: 250px;
-    height: 198px;
-  }
-
-  .landing-background .background-ornament--sprig {
-    left: -28px;
-    top: 24%;
-    width: 132px;
-    height: 172px;
-  }
-
-  .landing-background .background-ornament--coffee {
-    right: -24px;
-    top: 42%;
-    width: 120px;
-    height: 132px;
-  }
-
-  .landing-background .background-ornament--book {
-    left: -24px;
-    bottom: 3%;
-    width: 170px;
-    height: 128px;
-  }
-
-  .landing-background .background-ornament--flower {
-    left: 18%;
-    bottom: 1%;
-    width: 112px;
-    height: 134px;
-  }
-
-  .landing-background .background-ornament--pen {
-    top: 48%;
-    right: -24px;
-    width: 66px;
-    height: 168px;
-  }
-}
-
-.journal-workspace {
-  background-color: #f1e4d5;
-  background-image:
-    radial-gradient(ellipse at 86% 16%, rgba(255, 239, 205, 0.72), transparent 34%),
-    radial-gradient(ellipse at 8% 78%, rgba(214, 169, 139, 0.3), transparent 32%),
-    radial-gradient(ellipse at 50% 54%, rgba(255, 255, 255, 0.38), transparent 48%),
-    linear-gradient(132deg, #f0e1d1 0%, #faf4eb 47%, #efdeca 100%);
-}
-
-.lined-paper {
-  background-color: #fffdf9;
-  background-image: linear-gradient(to bottom, transparent 31px, #efe6da 32px);
-  background-size: 100% 32px;
-  line-height: 32px;
-}
-
-.paper-dots {
-  background-image: radial-gradient(#dfd1c0 1px, transparent 1px);
-  background-size: 18px 18px;
-}
-
-.washi-tape {
-  background: linear-gradient(
-    135deg,
-    rgba(216, 179, 152, 0.62) 0%,
-    rgba(232, 206, 185, 0.82) 100%
-  );
-  backdrop-filter: blur(2px);
 }
 
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
+
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 @media print {
   .no-print {
     display: none !important;
   }
-}
-
-.background-ornament--linework-left {
-  left: clamp(0.5rem, 19vw, 17rem);
-  top: clamp(10rem, 28vh, 18rem);
-  width: clamp(15rem, 28vw, 24rem);
-  height: auto;
-}
-
-.background-ornament--linework-right {
-  right: clamp(-1rem, 1vw, 1rem);
-  bottom: clamp(1rem, 13vh, 7rem);
-  width: clamp(14rem, 25vw, 21rem);
-  height: auto;
-}
-
-.background-ornament--sprig {
-  left: clamp(-0.75rem, 0.5vw, 0.5rem);
-  top: clamp(10rem, 22vh, 17rem);
-  width: clamp(7rem, 15vw, 13rem);
-  height: auto;
-}
-
-.background-ornament--coffee {
-  top: clamp(14rem, 39vh, 25rem);
-  right: clamp(-1.25rem, 0.5vw, 0.5rem);
-  width: clamp(7rem, 14vw, 12rem);
-  height: auto;
-}
-
-.background-ornament--book {
-  right: clamp(0.5rem, 2vw, 2rem);
-  bottom: clamp(1rem, 3vh, 2rem);
-  width: clamp(10rem, 21vw, 19rem);
-  height: auto;
-}
-
-.background-ornament--sparkle {
-  left: clamp(1rem, 13vw, 9rem);
-  bottom: clamp(5rem, 17vh, 11rem);
-  width: clamp(3rem, 6vw, 5.5rem);
-  height: auto;
-}
-
-.background-ornament--flower {
-  left: clamp(17rem, 31vw, 35rem);
-  top: clamp(24rem, 57vh, 42rem);
-  width: clamp(7rem, 12vw, 11rem);
-  height: auto;
-}
-
-.background-ornament--pen {
-  top: clamp(4rem, 10vh, 8rem);
-  right: clamp(7rem, 17vw, 16rem);
-  width: clamp(4.5rem, 8vw, 6.5rem);
-  height: auto;
-}
-
-.landing-background .background-ornament--linework-left {
-  left: clamp(0.5rem, 7vw, 6rem);
-  top: clamp(6rem, 15vh, 9rem);
-  width: clamp(15rem, 28vw, 23rem);
-  height: auto;
-}
-
-.landing-background .background-ornament--linework-right {
-  right: clamp(-1rem, 0vw, 0rem);
-  bottom: clamp(1rem, 5vh, 3rem);
-  width: clamp(15rem, 28vw, 23rem);
-  height: auto;
-}
-
-.landing-background .background-ornament--sprig {
-  left: clamp(-1rem, 0vw, 0rem);
-  top: clamp(10rem, 23vh, 18rem);
-  width: clamp(7rem, 15vw, 12rem);
-  height: auto;
-}
-
-.landing-background .background-ornament--coffee {
-  right: clamp(-1rem, 0vw, 0rem);
-  top: clamp(15rem, 38vh, 26rem);
-  width: clamp(7rem, 15vw, 12rem);
-  height: auto;
-}
-
-.landing-background .background-ornament--book {
-  left: clamp(-1rem, 1vw, 1rem);
-  bottom: clamp(0.5rem, 2vh, 1.5rem);
-  width: clamp(10rem, 18vw, 15rem);
-  height: auto;
-}
-
-.landing-background .background-ornament--sparkle {
-  left: clamp(1rem, 7vw, 6rem);
-  bottom: clamp(4rem, 11vh, 8rem);
-  width: clamp(3rem, 6vw, 5.5rem);
-  height: auto;
-}
-
-.landing-background .background-ornament--flower {
-  left: clamp(14rem, 29vw, 32rem);
-  top: auto;
-  bottom: clamp(0.5rem, 4vh, 3rem);
-  width: clamp(7rem, 13vw, 11rem);
-  height: auto;
-}
-
-.landing-background .background-ornament--pen {
-  top: clamp(18rem, 45vh, 31rem);
-  right: clamp(1rem, 3vw, 3rem);
-  width: clamp(4.5rem, 9vw, 6.5rem);
-  height: auto;
-}
-
-.journal-workspace .background-ornament--linework-left {
-  left: clamp(270px, 20vw, 360px);
-  top: clamp(8rem, 24vh, 16rem);
-  width: clamp(15rem, 27vw, 22rem);
-  height: auto;
-}
-
-.journal-workspace .background-ornament--linework-right {
-  right: clamp(-0.75rem, 0vw, 0rem);
-  bottom: clamp(4rem, 14vh, 10rem);
-  width: clamp(13rem, 23vw, 19rem);
-  height: auto;
-}
-
-.journal-workspace .background-ornament--sprig {
-  left: clamp(270px, 20vw, 350px);
-  top: clamp(5rem, 10vh, 8rem);
-  width: clamp(7rem, 13vw, 11rem);
-  height: auto;
-}
-
-.journal-workspace .background-ornament--coffee {
-  right: clamp(-0.75rem, 0vw, 0rem);
-  top: clamp(13rem, 32vh, 22rem);
-  width: clamp(6.5rem, 12vw, 10rem);
-  height: auto;
-}
-
-.journal-workspace .background-ornament--book {
-  right: clamp(-0.5rem, 1vw, 1rem);
-  bottom: clamp(1rem, 2vh, 2rem);
-  width: clamp(9rem, 17vw, 15rem);
-  height: auto;
-}
-
-.journal-workspace .background-ornament--sparkle {
-  left: clamp(280px, 22vw, 370px);
-  bottom: clamp(5rem, 18vh, 12rem);
-  width: clamp(3rem, 6vw, 4.5rem);
-  height: auto;
-}
-
-.journal-workspace .background-ornament--flower {
-  left: clamp(270px, 21vw, 355px);
-  top: clamp(27rem, 52vh, 40rem);
-  width: clamp(7rem, 11vw, 10rem);
-  height: auto;
-}
-
-.journal-workspace .background-ornament--pen {
-  top: clamp(4rem, 9vh, 7rem);
-  right: clamp(6rem, 16vw, 14rem);
-  width: clamp(4rem, 7vw, 5.5rem);
-  height: auto;
-}
-
-@media (max-width: 1023px) {
-  .journal-workspace .background-ornament--linework-left {
-    left: clamp(-8rem, -18vw, -4rem);
-    top: 28%;
-    width: clamp(16rem, 42vw, 22rem);
-  }
-
-  .journal-workspace .background-ornament--sprig {
-    left: clamp(-2rem, -4vw, -0.5rem);
-    top: 15%;
-    width: clamp(6rem, 18vw, 9rem);
-  }
-
-  .journal-workspace .background-ornament--sparkle {
-    left: 7%;
-  }
-
-  .journal-workspace .background-ornament--flower {
-    left: clamp(-2rem, -3vw, -0.5rem);
-    top: auto;
-    bottom: 13%;
-    width: clamp(6rem, 15vw, 8rem);
-  }
-
-  .journal-workspace .background-ornament--pen {
-    right: clamp(-1rem, 0vw, 0rem);
-    width: clamp(3.75rem, 8vw, 5rem);
-  }
-}
-
-@media (max-width: 600px) {
-  .background-ornaments {
-    opacity: 0.7;
-  }
-
-  .background-ornament--linework-left {
-    left: -5rem;
-    top: 30%;
-    width: clamp(14rem, 56vw, 20rem);
-  }
-
-  .background-ornament--linework-right {
-    right: -5rem;
-    bottom: 14%;
-    width: clamp(13rem, 52vw, 19rem);
-  }
-
-  .background-ornament--sprig {
-    left: -1.5rem;
-    width: clamp(5.5rem, 25vw, 8rem);
-  }
-
-  .background-ornament--coffee {
-    right: -1.25rem;
-    width: clamp(5.5rem, 24vw, 8rem);
-  }
-
-  .background-ornament--book {
-    right: -1.5rem;
-    width: clamp(8rem, 34vw, 11rem);
-  }
-
-  .background-ornament--sparkle {
-    left: 5%;
-    width: clamp(2.5rem, 11vw, 3.5rem);
-  }
-
-  .background-ornament--flower {
-    left: -1.5rem;
-    width: clamp(5.5rem, 25vw, 8rem);
-  }
-
-  .background-ornament--pen {
-    right: -1rem;
-    width: clamp(3.25rem, 15vw, 4.5rem);
-  }
-
-  .landing-background .background-ornament--linework-left {
-    left: -5rem;
-    top: 17%;
-    width: clamp(14rem, 56vw, 20rem);
-  }
-
-  .landing-background .background-ornament--linework-right {
-    right: -5rem;
-    bottom: 6%;
-    width: clamp(13rem, 52vw, 19rem);
-  }
-
-  .landing-background .background-ornament--sprig {
-    left: -1.5rem;
-    top: 22%;
-  }
-
-  .landing-background .background-ornament--coffee {
-    right: -1.25rem;
-    top: 42%;
-  }
-
-  .landing-background .background-ornament--book {
-    left: -1rem;
-    bottom: 2%;
-  }
-
-  .landing-background .background-ornament--flower {
-    left: 16%;
-    bottom: 1%;
-  }
-
-  .landing-background .background-ornament--pen {
-    top: 47%;
-    right: -1rem;
-  }
-
-  .journal-workspace .background-ornament--linework-left {
-    left: -5rem;
-    top: 28%;
-    width: clamp(14rem, 56vw, 20rem);
-  }
-
-  .journal-workspace .background-ornament--linework-right {
-    right: -5rem;
-    bottom: 14%;
-    width: clamp(13rem, 52vw, 19rem);
-  }
-
-  .journal-workspace .background-ornament--sprig {
-    left: -1.5rem;
-    top: 16%;
-  }
-
-  .journal-workspace .background-ornament--coffee {
-    right: -1.25rem;
-    top: 45%;
-  }
-
-  .journal-workspace .background-ornament--book {
-    right: -1.5rem;
-    bottom: 2%;
-  }
-
-  .journal-workspace .background-ornament--flower {
-    left: -1.5rem;
-    bottom: 13%;
-  }
-
-  .journal-workspace .background-ornament--pen {
-    top: 9%;
-    right: -1rem;
-  }
-}
-
-.journal-panel {
-  border-color: rgba(220, 205, 189, 0.88);
-  background: rgba(255, 253, 249, 0.86);
-  box-shadow: 0 18px 48px -20px rgba(80, 54, 34, 0.2);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
 }

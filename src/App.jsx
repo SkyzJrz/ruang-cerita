@@ -1,10 +1,11 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Menu, Trash2 } from 'lucide-react';
 import { supabase, isSupabaseConfigured } from './lib/supabaseClient';
 import { calculateStreak } from './utils/journalHelpers';
 import Sidebar from './components/Sidebar';
 import ProfileAvatar from './components/ProfileAvatar';
 import BackgroundDecorations from './components/BackgroundDecorations';
+import { ArtNouveauArchCrest } from './components/ArtNouveauMotifs';
 import LandingPage from './pages/LandingPage';
 import HomePage from './pages/HomePage';
 import EditorPage from './pages/EditorPage';
@@ -110,12 +111,12 @@ export default function App() {
         })
         .eq('id', payload.id);
 
-      if (!error) {
-        await fetchUserData(userId);
-        setEditingJournal(null);
-        setActivePage('beranda');
-        setSidebarOpen(isDesktop);
-      }
+      if (error) throw error;
+
+      await fetchUserData(userId);
+      setEditingJournal(null);
+      setActivePage('beranda');
+      setSidebarOpen(isDesktop);
     } else {
       const { error } = await supabase.from('journals').insert([
         {
@@ -129,11 +130,11 @@ export default function App() {
         },
       ]);
 
-      if (!error) {
-        await fetchUserData(userId);
-        setActivePage('beranda');
-        setSidebarOpen(isDesktop);
-      }
+      if (error) throw error;
+
+      await fetchUserData(userId);
+      setActivePage('beranda');
+      setSidebarOpen(isDesktop);
     }
   };
 
@@ -182,7 +183,8 @@ export default function App() {
       .select()
       .single();
 
-    if (!error && data) {
+    if (error) throw error;
+    if (data) {
       setProfile(data);
     }
   };
@@ -193,14 +195,15 @@ export default function App() {
 
   if (!isSupabaseConfigured) {
     return (
-      <div className="flex min-h-[100dvh] items-center justify-center bg-[#F6EFE6] p-6 text-[#3B2C24]">
-        <div className="journal-panel max-w-md rounded-3xl border p-7">
-          <h2 className="font-serif text-xl font-bold">
+      <div className="flex min-h-[100dvh] items-center justify-center bg-[#FFFFF0] p-6 text-[#1E2421]">
+        <div className="journal-panel an-ornate-frame max-w-md p-7">
+          <h1 className="font-display text-2xl font-bold text-[#800020]">
             Konfigurasi Belum Lengkap
-          </h2>
-          <p className="mt-2 text-sm leading-relaxed text-[#6B5747]">
-            Periksa kembali pengaturan koneksi pada file <code>.env</code> di folder
-            utama proyek, lalu mulai ulang server pengembangan.
+          </h1>
+          <p className="mt-2 text-sm leading-relaxed text-[#525A55]">
+            Periksa kembali pengaturan koneksi pada file{' '}
+            <code className="font-mono text-xs">.env</code> di folder utama
+            proyek, lalu mulai ulang server pengembangan.
           </p>
         </div>
       </div>
@@ -209,8 +212,22 @@ export default function App() {
 
   if (loadingAuth) {
     return (
-      <div className="flex min-h-[100dvh] items-center justify-center bg-[#F6EFE6] font-serif text-lg text-[#5C493D]">
-        Menyiapkan buku jurnalmu...
+      <div
+        role="status"
+        aria-live="polite"
+        className="landing-background flex min-h-[100dvh] items-center justify-center px-6 py-12"
+      >
+        <div className="journal-panel an-ornate-frame w-full max-w-md space-y-4 p-7">
+          <div className="flex items-center gap-3">
+            <ArtNouveauArchCrest className="h-9 w-9 shrink-0" />
+            <p className="font-display text-lg font-bold text-[#1E2421]">
+              Menyiapkan buku jurnalmu...
+            </p>
+          </div>
+          <div className="an-skeleton h-5 w-3/4" />
+          <div className="an-skeleton h-11 w-full" />
+          <div className="an-skeleton h-11 w-full" />
+        </div>
       </div>
     );
   }
@@ -226,39 +243,41 @@ export default function App() {
     .reduce((sum, j) => sum + (j.word_count || 0), 0);
 
   return (
-    <div className="min-h-[100dvh] bg-[#F6EFE6] text-[#3B2C24]">
+    <div className="min-h-[100dvh] bg-[#FFFFF0] text-[#1E2421]">
       {activePage === 'tulis' && (
-        <header className="relative z-30 flex min-h-[76px] items-center justify-between border-b border-[#E6DACB] bg-[#FAF4EC]/95 px-4 backdrop-blur-md sm:px-8">
+        <header className="relative z-[100] flex min-h-[76px] items-center justify-between border-b border-[#8A7C58]/35 bg-[#FFFFF0]/95 px-4 backdrop-blur-sm sm:px-8">
           <div className="mx-auto flex w-full max-w-[1280px] items-center justify-between">
             <div className="flex items-center gap-3">
               <button
+                type="button"
                 onClick={() => setSidebarOpen(true)}
                 aria-label="Buka menu navigasi"
-                className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#E6DACB] bg-[#FFFDF9] text-[#3B2C24]"
+                className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#8A7C58]/55 bg-[#FFFFF0] text-[#1E2421] transition hover:bg-[#FFFDD0]"
               >
-                <Menu className="h-5 w-5" />
+                <Menu className="h-5 w-5" aria-hidden="true" />
               </button>
-              <div>
-                <p className="font-display text-3xl leading-tight text-[#3B2C24] sm:text-4xl">
-                  Ruang Cerita
-                </p>
-                <p className="text-[11px] leading-tight text-[#8C583A]">
-                  Ruang Tenang untuk Ceritamu
-                </p>
+              <div className="flex items-center gap-2.5">
+                <ArtNouveauArchCrest className="h-8 w-8 shrink-0" />
+                <div>
+                  <p className="font-display text-2xl font-bold leading-tight text-[#1E2421]">
+                    Ruang Cerita
+                  </p>
+                  <p className="text-[11px] leading-tight text-[#756547]">
+                    Ruang Tenang untuk Ceritamu
+                  </p>
+                </div>
               </div>
             </div>
-            <div className="flex items-center gap-3">
-              <div className="flex items-center gap-2 text-sm font-semibold text-[#3B2C24]">
-                <ProfileAvatar
-                  gender={session.user.user_metadata?.gender}
-                  name={profile?.nickname || 'Teman'}
-                  className="h-8 w-8"
-                  fallbackClassName="bg-[#EBD9C5] text-xs font-bold text-[#7A452E]"
-                />
-                <span className="hidden sm:inline">
-                  {profile?.full_name || profile?.nickname || 'Penulis Jurnal'}
-                </span>
-              </div>
+            <div className="flex items-center gap-2 text-sm font-semibold text-[#1E2421]">
+              <ProfileAvatar
+                gender={session.user.user_metadata?.gender}
+                name={profile?.nickname || 'Teman'}
+                className="h-9 w-9"
+                fallbackClassName="bg-[#EBF4F3] text-xs font-bold text-[#005959]"
+              />
+              <span className="hidden sm:inline">
+                {profile?.full_name || profile?.nickname || 'Penulis Jurnal'}
+              </span>
             </div>
           </div>
         </header>
@@ -285,12 +304,10 @@ export default function App() {
       >
         <BackgroundDecorations />
         <div
-          className={`relative z-10 mx-auto px-4 pb-12 sm:px-6 ${
+          className={`relative z-10 mx-auto px-6 pb-12 ${
             activePage === 'tulis'
-              ? 'max-w-[820px] pt-6 lg:px-0'
-              : `max-w-[1500px] pt-20 lg:px-0 ${
-                  sidebarOpen ? 'lg:pt-10' : 'lg:px-8 lg:pt-20'
-                }`
+              ? 'max-w-[820px] pt-6'
+              : `max-w-[1280px] pt-24 ${sidebarOpen ? 'lg:pt-10' : 'lg:pt-20'}`
           }`}
         >
           {activePage === 'beranda' && (
@@ -343,7 +360,7 @@ export default function App() {
 
       {journalToDelete && (
         <div
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-[#3B2C24]/40 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-[300] flex items-center justify-center bg-[#1E2421]/45 p-4 backdrop-blur-sm"
           onClick={(event) => {
             if (event.target === event.currentTarget && !deletingJournal) {
               setJournalToDelete(null);
@@ -356,20 +373,20 @@ export default function App() {
             aria-modal="true"
             aria-labelledby="delete-journal-title"
             aria-describedby="delete-journal-description"
-            className="journal-panel w-full max-w-md rounded-3xl border p-6 shadow-2xl sm:p-8"
+            className="journal-panel an-ornate-frame w-full max-w-md p-6 shadow-2xl sm:p-8"
           >
-            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#F8E2DC] text-[#9E5849]">
-              <Trash2 className="h-5 w-5" />
+            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-[#F8EAEF] text-[#800020]">
+              <Trash2 className="h-5 w-5" aria-hidden="true" />
             </div>
             <h2
               id="delete-journal-title"
-              className="mt-4 text-center font-serif text-xl font-bold text-[#3B2C24] sm:text-2xl"
+              className="mt-4 text-center font-display text-2xl font-bold text-[#1E2421]"
             >
               Hapus cerita ini?
             </h2>
             <p
               id="delete-journal-description"
-              className="mt-2 text-center text-sm leading-relaxed text-[#6B5747]"
+              className="mt-2 text-center text-sm leading-relaxed text-[#525A55]"
             >
               Catatan “{journalToDelete.title}” akan dihapus permanen dan tidak
               dapat dipulihkan.
@@ -378,7 +395,7 @@ export default function App() {
             {deleteError && (
               <p
                 role="alert"
-                className="mt-4 rounded-xl bg-[#F8E2DC] px-4 py-3 text-sm text-[#874334]"
+                className="mt-4 rounded-xl border border-[#800020]/35 bg-[#F8EAEF] px-4 py-3 text-sm text-[#800020]"
               >
                 {deleteError}
               </p>
@@ -393,7 +410,7 @@ export default function App() {
                   setJournalToDelete(null);
                   setDeleteError('');
                 }}
-                className="min-h-[44px] rounded-xl border border-[#B88A70] px-5 py-2 text-sm font-semibold text-[#965E43] transition hover:bg-[#F7EAE0] disabled:opacity-60"
+                className="an-btn-secondary text-sm"
               >
                 Batal
               </button>
@@ -401,10 +418,10 @@ export default function App() {
                 type="button"
                 disabled={deletingJournal}
                 onClick={confirmDeleteJournal}
-                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[#9E5849] px-5 py-2 text-sm font-semibold text-white transition hover:bg-[#7A3527] disabled:opacity-60"
+                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[#800020] px-5 py-2.5 text-sm font-semibold text-[#FFFFF0] transition hover:bg-[#640019] disabled:opacity-60"
               >
-                <Trash2 className="h-4 w-4" />
-                {deletingJournal ? 'Menghapus...' : 'Ya, Hapus'}
+                <Trash2 className="h-4 w-4" aria-hidden="true" />
+                <span>{deletingJournal ? 'Menghapus...' : 'Ya, Hapus'}</span>
               </button>
             </div>
           </div>

@@ -2,18 +2,18 @@ export default function BackgroundDecorations() {
   return (
     <div
       aria-hidden="true"
-      className="background-ornaments pointer-events-none absolute inset-0 z-0 overflow-hidden text-[#98785E] no-print"
+      className="background-ornaments pointer-events-none absolute inset-0 z-0 overflow-hidden no-print"
     >
       <svg
-        viewBox="0 0 180 180"
+        viewBox="0 0 240 240"
         preserveAspectRatio="none"
-        className="background-ornament background-ornament--pattern"
+        className="background-ornament background-ornament--pattern text-[#8A7C58]"
       >
         <defs>
           <pattern
-            id="journal-doodle-pattern"
-            width="180"
-            height="180"
+            id="art-nouveau-whiplash"
+            width="240"
+            height="240"
             patternUnits="userSpaceOnUse"
           >
             <g
@@ -21,152 +21,130 @@ export default function BackgroundDecorations() {
               stroke="currentColor"
               strokeLinecap="round"
               strokeLinejoin="round"
-              strokeWidth="1.1"
+              strokeWidth="1"
             >
-              <path d="M12 126C28 115 30 96 45 84C58 74 75 78 87 65" />
-              <path d="M27 109C19 103 18 96 21 91C29 95 31 101 27 109ZM43 89C37 81 39 75 44 71C50 77 50 83 43 89ZM60 78C58 69 62 64 68 62C72 69 69 75 60 78Z" />
-              <path d="M125 34L129 46L141 50L129 54L125 66L121 54L109 50L121 46L125 34Z" />
-              <path d="M112 123C127 114 142 114 157 122M108 132C124 124 143 124 160 132" />
-              <circle cx="34" cy="35" r="2" />
-              <circle cx="43" cy="29" r="1.4" />
-              <circle cx="49" cy="39" r="1" />
-              <path d="M99 23V31M95 27H103M71 141V149M67 145H75" />
+              <path d="M18 220 C36 168 22 126 64 92 C98 64 142 74 176 38 C196 18 214 14 228 18" />
+              <path d="M26 226 C48 176 36 134 78 102 C110 77 154 84 188 48" />
+              <path d="M64 92 C48 80 46 64 56 54 C70 60 74 76 64 92 Z" />
+              <path d="M114 70 C108 52 118 38 132 34 C136 50 128 62 114 70 Z" />
+              <path d="M170 156 C194 140 218 148 224 172 C202 184 178 174 170 156 Z" />
+              <circle cx="192" cy="196" r="18" />
+              <path d="M174 196 A18 18 0 0 1 210 196" />
+              <circle cx="44" cy="36" r="3" />
+              <circle cx="192" cy="196" r="3" />
             </g>
           </pattern>
         </defs>
-        <rect width="100%" height="100%" fill="url(#journal-doodle-pattern)" />
+        <rect width="100%" height="100%" fill="url(#art-nouveau-whiplash)" />
       </svg>
 
       <svg
-        viewBox="0 0 260 190"
+        viewBox="0 0 280 420"
         fill="none"
-        stroke="currentColor"
         strokeLinecap="round"
         strokeLinejoin="round"
-        strokeWidth="1.2"
-        className="background-ornament background-ornament--linework-left"
+        className="background-ornament background-ornament--vine-left"
       >
-        <path d="M7 155C35 130 32 102 63 82C89 65 116 69 138 47C161 24 190 24 247 8" />
-        <path d="M9 168C41 141 39 113 70 94C96 77 122 82 146 59C169 37 198 36 254 21" />
-        <path d="M18 181C48 155 47 127 78 107C105 90 130 94 154 73C178 50 207 49 259 35" />
-        <path d="M36 143C52 137 61 128 67 114M49 151C65 145 74 136 80 122M62 159C78 153 87 144 93 130" />
-        <path d="M168 20L176 29M182 16L190 25M196 13L204 22M210 10L218 19M224 7L232 16" />
-        <circle cx="27" cy="96" r="2" />
-        <circle cx="39" cy="84" r="1.5" />
-        <circle cx="52" cy="73" r="1" />
+        <path
+          d="M24 405 C78 338 42 268 104 202 C156 146 112 92 174 42 C204 18 232 14 256 26"
+          stroke="#008080"
+          strokeWidth="1.8"
+        />
+        <path
+          d="M12 414 C64 352 28 282 88 216 C138 160 96 104 158 54"
+          stroke="#CFB53B"
+          strokeWidth="1.4"
+        />
+        <path
+          d="M66 286 C36 276 26 248 42 232 C68 238 78 262 66 286 Z"
+          stroke="#808000"
+          strokeWidth="1.5"
+        />
+        <path
+          d="M112 188 C144 190 166 172 162 148 C134 146 114 162 112 188 Z"
+          stroke="#008080"
+          strokeWidth="1.5"
+        />
+        <path
+          d="M174 42 C164 20 184 8 202 18 C210 34 192 48 174 42 Z"
+          stroke="#800020"
+          strokeWidth="1.5"
+        />
+        <path
+          d="M174 42 C188 18 216 18 224 38 C212 52 188 52 174 42 Z"
+          stroke="#CFB53B"
+          strokeWidth="1.4"
+        />
+        <circle cx="174" cy="42" r="5" stroke="#800020" strokeWidth="1.5" />
       </svg>
 
       <svg
-        viewBox="0 0 240 190"
+        viewBox="0 0 280 380"
         fill="none"
-        stroke="currentColor"
         strokeLinecap="round"
         strokeLinejoin="round"
-        strokeWidth="1.2"
-        className="background-ornament background-ornament--linework-right"
+        className="background-ornament background-ornament--iris-right"
       >
-        <path d="M7 25C47 10 69 15 89 37C108 59 105 85 130 105C153 124 181 120 232 105" />
-        <path d="M4 39C43 24 63 29 81 49C100 71 98 97 121 117C145 138 176 134 229 119" />
-        <path d="M2 54C37 40 56 44 73 63C91 83 90 110 112 131C137 153 170 150 224 134" />
-        <path d="M154 45C165 53 177 55 189 52M149 57C161 65 174 67 186 64M144 69C157 77 169 79 181 76" />
-        <path d="M38 152C47 146 52 137 53 126M50 162C59 156 64 147 65 136M62 172C71 166 76 157 77 146" />
-        <path d="M199 27L203 17L207 27L217 31L207 35L203 45L199 35L189 31L199 27Z" />
+        <path
+          d="M254 364 C196 312 230 236 168 180 C120 136 156 76 102 32"
+          stroke="#008080"
+          strokeWidth="1.8"
+        />
+        <path
+          d="M266 372 C214 322 246 248 186 192 C138 148 174 88 122 44"
+          stroke="#CFB53B"
+          strokeWidth="1.3"
+        />
+        <path
+          d="M102 32 C84 18 60 28 66 52 C80 62 96 50 102 32 Z"
+          stroke="#800020"
+          strokeWidth="1.5"
+        />
+        <path
+          d="M102 32 C112 10 136 14 134 38 C122 48 106 44 102 32 Z"
+          stroke="#CFB53B"
+          strokeWidth="1.5"
+        />
+        <path
+          d="M102 32 C98 54 114 70 132 62 C136 44 120 34 102 32 Z"
+          stroke="#005F9E"
+          strokeWidth="1.4"
+        />
+        <path
+          d="M178 186 C152 184 134 202 142 224 C166 226 184 208 178 186 Z"
+          stroke="#808000"
+          strokeWidth="1.5"
+        />
+        <path
+          d="M214 274 C240 264 256 240 242 222 C218 228 206 250 214 274 Z"
+          stroke="#008080"
+          strokeWidth="1.4"
+        />
       </svg>
 
       <svg
-        viewBox="0 0 100 130"
+        viewBox="0 0 360 120"
         fill="none"
-        stroke="currentColor"
         strokeLinecap="round"
         strokeLinejoin="round"
-        strokeWidth="1.7"
-        className="background-ornament background-ornament--sprig"
+        className="background-ornament background-ornament--arch-bottom"
       >
-        <path d="M12 116C31 90 43 57 84 15" />
-        <path d="M23 97C10 95 7 87 8 78C17 78 24 83 23 97Z" />
-        <path d="M34 79C25 68 27 60 33 53C41 60 43 69 34 79Z" />
-        <path d="M47 61C35 59 32 51 35 42C45 45 50 51 47 61Z" />
-        <path d="M60 44C54 32 58 25 66 20C72 29 71 37 60 44Z" />
-        <path d="M23 96C33 97 38 93 41 86C32 82 26 86 23 96Z" />
-        <path d="M39 73C49 74 55 69 57 62C48 58 42 63 39 73Z" />
-        <path d="M54 54C64 55 70 50 73 43C64 39 58 44 54 54Z" />
-        <path d="M69 34C78 35 84 30 87 23C79 19 72 24 69 34Z" />
-      </svg>
-
-      <svg
-        viewBox="0 0 100 110"
-        fill="none"
-        stroke="currentColor"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth="1.7"
-        className="background-ornament background-ornament--coffee"
-      >
-        <path d="M14 82H84C81 92 70 98 49 98C29 98 18 92 14 82Z" />
-        <path d="M25 42H70L66 79H29L25 42Z" />
-        <path d="M70 49H77C88 49 89 68 69 68" />
-        <path d="M37 33C30 26 42 22 36 14" />
-        <path d="M52 33C45 26 57 22 51 14" />
-        <path d="M32 52H66" />
-      </svg>
-
-      <svg
-        viewBox="0 0 120 88"
-        fill="none"
-        stroke="currentColor"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth="1.7"
-        className="background-ornament background-ornament--book"
-      >
-        <path d="M10 19C26 12 41 13 59 22V72C42 63 25 63 10 69V19Z" />
-        <path d="M110 19C94 12 77 13 59 22V72C76 63 95 63 110 69V19Z" />
-        <path d="M20 27C32 24 42 26 51 30M20 37C32 34 42 36 51 40M20 47C32 44 42 46 51 50" />
-        <path d="M98 27C86 24 76 26 67 30M98 37C86 34 76 36 67 40M98 47C86 44 76 46 67 50" />
-      </svg>
-
-      <svg
-        viewBox="0 0 48 48"
-        fill="none"
-        stroke="currentColor"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth="1.6"
-        className="background-ornament background-ornament--sparkle"
-      >
-        <path d="M24 4L27 19L42 24L27 27L24 42L21 27L6 24L21 19L24 4Z" />
-        <path d="M41 5V13M37 9H45M8 35V43M4 39H12" />
-      </svg>
-
-      <svg
-        viewBox="0 0 110 130"
-        fill="none"
-        stroke="currentColor"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth="1.7"
-        className="background-ornament background-ornament--flower"
-      >
-        <path d="M53 119C54 95 52 75 49 58M52 93C37 83 31 75 30 65M53 104C68 93 75 83 78 70" />
-        <path d="M30 65C18 62 14 67 18 76C27 78 32 73 30 65ZM31 66C28 55 33 51 41 55C42 64 38 68 31 66Z" />
-        <path d="M78 70C89 66 94 71 90 80C82 83 77 78 78 70ZM78 71C80 60 75 56 67 60C66 68 70 73 78 71Z" />
-        <path d="M49 58C40 52 40 45 47 41C54 46 55 52 49 58ZM49 58C42 49 45 43 53 42C59 48 57 54 49 58ZM50 58C49 47 55 44 61 49C61 57 56 60 50 58ZM50 58C56 50 63 52 64 60C58 66 53 63 50 58ZM49 58C59 57 62 64 56 70C48 70 46 64 49 58ZM48 58C43 67 36 66 34 58C39 52 45 53 48 58Z" />
-        <circle cx="50" cy="58" r="4" />
-      </svg>
-
-      <svg
-        viewBox="0 0 70 180"
-        fill="none"
-        stroke="currentColor"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth="1.7"
-        className="background-ornament background-ornament--pen"
-      >
-        <path d="M35 10L47 42L43 132L35 168L27 132L23 42L35 10Z" />
-        <path d="M23 42H47M25 51H45M27 119H43M28 128H42M35 10V158" />
-        <path d="M31 28L35 18L39 28M30 138L35 168L40 138" />
-        <circle cx="35" cy="63" r="3" />
+        <path
+          d="M18 104 C56 38 118 18 180 18 C242 18 304 38 342 104"
+          stroke="#CFB53B"
+          strokeWidth="1.6"
+        />
+        <path
+          d="M44 104 C76 52 126 36 180 36 C234 36 284 52 316 104"
+          stroke="#008080"
+          strokeWidth="1.3"
+        />
+        <path
+          d="M180 18 L180 64 M142 26 L160 68 M218 26 L200 68 M104 44 L138 78 M256 44 L222 78"
+          stroke="#8A7C58"
+          strokeWidth="1.1"
+        />
+        <circle cx="180" cy="76" r="10" stroke="#800020" strokeWidth="1.4" />
       </svg>
     </div>
   );

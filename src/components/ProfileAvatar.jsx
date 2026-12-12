@@ -16,6 +16,8 @@ export default function ProfileAvatar({
       <img
         src={image}
         alt={`Foto profil ${name}`}
+        width={512}
+        height={512}
         className={`${className} shrink-0 rounded-full object-cover`}
       />
     );
